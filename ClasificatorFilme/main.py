@@ -3,9 +3,12 @@ import pandas as pd
 import numpy as np
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import multiprocessing
+from pathlib import Path
 
 
-CSV_PATH = "cleaned_movies.csv"
+CSV_PATH = Path("cleaned_movies.csv")
+if not CSV_PATH.is_file():
+    CSV_PATH = Path(__file__).resolve().parents[1] / "data" / "cleaned_movies.csv"
 RATING_THRESHOLD = 7
 MAX_ROWS = None
 
